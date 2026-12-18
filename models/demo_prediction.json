@@ -23,25 +23,25 @@
   "class_scores": [
     {
       "label": "Same day",
-      "score": 0.019903250308573747
+      "score": 0.02343567077910822
     },
     {
       "label": "1-7 days",
-      "score": 0.11753390210900881
+      "score": 0.13338973047497546
     },
     {
       "label": "8-30 days",
-      "score": 0.2057804320023768
+      "score": 0.2203312728957246
     },
     {
       "label": "31-90 days",
-      "score": 0.17386745977786822
+      "score": 0.1811417869820078
     },
     {
       "label": "No adoption recorded within 100 days",
-      "score": 0.4829149558021723
+      "score": 0.441701538868184
     }
   ],
-  "longer_stay_pattern_score": 0.6567824155800406,
+  "longer_stay_pattern_score": 0.6228433258501918,
   "note": "Uncalibrated historical model scores for human review only; not donation propensity, an individual outcome, or a care eligibility decision."
 }
