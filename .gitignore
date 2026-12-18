@@ -1,0 +1,12 @@
+.venv/
+__pycache__/
+*.py[cod]
+.ipynb_checkpoints/
+runtime_data/
+data/
+*.log
+submission/preview_work/
+submission/local_review_bundle.zip
+submission/local_review_preview.mp4
+submission/sponsor_a_stay_demo.mp4
+submission/narration.wav

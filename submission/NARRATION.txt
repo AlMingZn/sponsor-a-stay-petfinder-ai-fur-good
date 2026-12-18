@@ -1,0 +1,14 @@
+# Updated narration script for the Medical Fund flow.
+# The existing narration.wav and sponsor_a_stay_demo.mp4 are outdated previews showing the former Support Us path. Rerecord against the final public app and Notebook before publication.
+
+Sponsor a Stay turns a rescue profile into a clear, editable care plan. It gives supporters a practical next step while keeping the model's limits visible.
+
+Every field is reviewable. After I score this fictional cat, the model shows five historical adoption-speed classes and a longer-stay pattern score. The funding goal is separate arithmetic: the daily budget I chose multiplied by my planning period. The model does not set the goal or predict this cat's costs.
+
+This button records a sandbox pledge only. The demo collects no payment details, and today's product has raised zero real funds. On PetFinder.my's Medical Fund page, visitors can browse listed cases and donate to a case, or contribute to a shared fund allocated to cases awaiting support. PetFinder.my handles these donations. They are not linked to the fictional or test pet shown here, and this app does not count them as funds raised.
+
+For model development, we use a public dataset of 14,993 historical Malaysian listings. The notebook holds out entire rescuer groups across three validation folds, so listings from one rescuer do not appear on both sides of a fold. The out-of-fold quadratic weighted kappa is zero point three three nine, macro F one is zero point two eight nine, and ordinal mean absolute error is zero point nine five eight. A simple majority baseline has lower scores. For the limited task of ranking historical classes three and four, the area under the ROC curve is zero point six nine five. This is a modest review signal, not an individual prognosis. The last class means no adoption was recorded within one hundred days; it does not mean the animal was never adopted.
+
+The app does not query PetFinder.my listings or services. Scores cannot decide eligibility for care. At one thousand monthly active users, our planning estimate is forty-five Malaysian ringgit per month for a small container, domain, and basic monitoring. This is an assumption to verify with a real provider. Current real fundraising through the product remains zero.
+
+Sponsor a Stay makes a next step visible while keeping the data, model, and money flow transparent.

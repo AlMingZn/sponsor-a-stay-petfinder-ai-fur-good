@@ -1,0 +1,52 @@
+{
+  "dataset": "datuman/petfinder-adoption-tabular-only-tables (CC0-1.0 per Kaggle metadata)",
+  "n_rows": 14993,
+  "n_features": 19,
+  "validation": "3-fold StratifiedGroupKFold, RescuerID held out, seed=42",
+  "target_counts": {
+    "0": 410,
+    "1": 3090,
+    "2": 4037,
+    "3": 3259,
+    "4": 4197
+  },
+  "accuracy": 0.38971520042686586,
+  "macro_f1": 0.2893391622234985,
+  "quadratic_weighted_kappa": 0.33928901167299685,
+  "ordinal_mae": 0.9577802974721537,
+  "longer_stay_auc": 0.6946213326843652,
+  "longer_stay_average_precision": 0.6882556160764683,
+  "longer_stay_brier": 0.22108891606330872,
+  "longer_stay_prevalence": 0.4972987394117255,
+  "top_decile_longer_stay_rate": 0.8093333333333333,
+  "majority_baseline_accuracy": 0.2799306342960048,
+  "majority_baseline_macro_f1": 0.08748306409588327,
+  "majority_baseline_qwk": 0.0,
+  "majority_baseline_ordinal_mae": 1.483558994197292,
+  "folds": [
+    {
+      "fold": 1,
+      "validation_rows": 4991,
+      "best_iteration": 534,
+      "qwk": 0.32993217233629435
+    },
+    {
+      "fold": 2,
+      "validation_rows": 5000,
+      "best_iteration": 322,
+      "qwk": 0.35654214247686433
+    },
+    {
+      "fold": 3,
+      "validation_rows": 5002,
+      "best_iteration": 619,
+      "qwk": 0.3320936389242827
+    }
+  ],
+  "fold_best_iterations": [
+    534,
+    322,
+    619
+  ],
+  "interpretation_limit": "Historical Malaysian adoption speed is a review-prioritization proxy, not donation propensity or causal impact. Class 4 is right-censored at the observation horizon."
+}

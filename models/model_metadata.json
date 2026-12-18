@@ -1,0 +1,47 @@
+{
+  "features": [
+    "Type",
+    "Breed1",
+    "Breed2",
+    "Gender",
+    "Color1",
+    "Color2",
+    "Color3",
+    "State",
+    "Age",
+    "MaturitySize",
+    "FurLength",
+    "Vaccinated",
+    "Dewormed",
+    "Sterilized",
+    "Health",
+    "Quantity",
+    "Fee",
+    "VideoAmt",
+    "PhotoAmt"
+  ],
+  "categorical": [
+    "Type",
+    "Breed1",
+    "Breed2",
+    "Gender",
+    "Color1",
+    "Color2",
+    "Color3",
+    "State"
+  ],
+  "numeric": [
+    "Age",
+    "MaturitySize",
+    "FurLength",
+    "Vaccinated",
+    "Dewormed",
+    "Sterilized",
+    "Health",
+    "Quantity",
+    "Fee",
+    "VideoAmt",
+    "PhotoAmt"
+  ],
+  "iterations": 534
+}

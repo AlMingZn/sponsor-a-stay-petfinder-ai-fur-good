@@ -1,0 +1,60 @@
+# Sponsor a Stay · PetFinder.my AI Fur Good
+
+**Sponsor a Stay** is a product prototype for turning an animal profile into a clear, editable care plan. A small CatBoost model ranks historical longer-stay patterns to prompt human review; a visitor then chooses an illustrative budget and period. Per-profile pledges are explicitly labelled as sandbox simulations. The official PetFinder.my Medical Fund page lets visitors browse listed cases and donate to a case, or contribute to a shared fund allocated to cases awaiting support. A donation is handled by PetFinder.my and is never linked to the fictional or test profile selected in this prototype. The app does not collect payment credentials or claim the model predicts donations or changes adoption outcomes.
+
+## Try it
+
+Python 3.12 is recommended. From this folder:
+
+    python -m venv .venv
+    .venv\Scripts\Activate.ps1
+    # On macOS/Linux: source .venv/bin/activate
+    python -m pip install -r requirements.txt
+    python app.py
+
+Open http://127.0.0.1:8765. The included model and lookup tables are sufficient to run the demo. Sandbox pledges are written to runtime_data/demo_events.jsonl on the machine running the app; profile details are not stored. Set HOST and PORT environment variables for container hosting. See Dockerfile.
+
+## Model and evaluation
+
+Training uses the external Kaggle dataset [datuman/petfinder-adoption-tabular-only-tables](https://www.kaggle.com/datasets/datuman/petfinder-adoption-tabular-only-tables), whose dataset metadata identifies the files as CC0-1.0. It contains 14,993 historical Malaysian listings. It is a proxy training dataset, not data supplied as a labeled training set for this hackathon. The event's attached 3,972-row test table was inspected only for provenance; it was not used to fit or validate the model.
+
+We held out entire RescuerID groups in three shuffled StratifiedGroupKFold folds (seed 42), then combined out-of-fold predictions. This reduces leakage across listings from the same rescuer. The grouped OOF model scored accuracy **0.390**, macro F1 **0.289**, quadratic weighted kappa **0.339**, and ordinal MAE **0.958**. A fold-specific majority-class baseline scored accuracy 0.280, macro F1 0.087, QWK 0.000, and ordinal MAE 1.484. For the narrow binary ranking task AdoptionSpeed >= 3, OOF ROC AUC was **0.695** and average precision **0.688** at 0.497 prevalence; the highest-scored decile had a 0.809 positive rate (1.63x the base rate). These metrics justify only a modest historical ranking signal. The model misses the rare class 0 in argmax predictions and has weak recall for class 3; it is unsuitable for individual prognosis or eligibility decisions.
+
+AdoptionSpeed is a five-level historical target. Class 4 means no adoption was recorded within 100 days; it is right-censored, not evidence the animal was never adopted. Scores are not calibrated individual risk estimates. The app supports human review and must never be used to withhold care.
+
+To reproduce training and grouped validation, supply the source dataset locally with train.csv and the three lookup CSV files under data/petfinder-tabular/, then run:
+
+    python -m pip install -r requirements-train.txt
+    python train_model.py
+
+The notebook loads the same public source as an attached Kaggle Notebook input, performs the complete grouped validation, fits the final model, and exports artifacts. No live PetFinder.my listing or service is queried by the app or notebook.
+
+## Public entry materials
+
+- Notebook: [notebook/petfinder_ai_fur_good.ipynb](notebook/petfinder_ai_fur_good.ipynb)
+- Judging write-up draft: [submission/WRITEUP.md](submission/WRITEUP.md)
+- Walkthrough plan: [submission/DEMO_SCRIPT.md](submission/DEMO_SCRIPT.md)
+- Data notes and provenance: [DATA_PROVENANCE.md](DATA_PROVENANCE.md)
+
+Review assets prepared locally (these files are not yet public):
+
+- [Write-up cover](submission/cover.png)
+- [Executed notebook output](submission/notebook_execution.html)
+- [Current local walkthrough preview](submission/local_review_preview.mp4) (watermarked; not for submission)
+- [Product landing screenshot](submission/sponsor_a_stay_landing.png)
+- [Scored product screenshot](submission/sponsor_a_stay_scored.png)
+- [Model metrics screenshot](submission/notebook_metrics.png)
+
+The Notebook's Medical Fund text and its rendered HTML output are refreshed. The HTML retains five previously executed code-cell outputs with no errors; this copy refresh did not retrain the model. The existing `sponsor_a_stay_demo.mp4` and `narration.wav` show the former Support Us path and must not be submitted. `local_review_preview.mp4` is an 86-second preview of the current Medical Fund flow and executed Notebook; its visible watermark says the public links are pending. It is for local review only. The refreshed `local_review_bundle.zip` includes this preview and excludes the outdated media; it remains a local review package, not a public entry. Record the final walkthrough from the public app and Notebook before publication.
+
+The organizer describes this as a Kaggle Writeup submission, not a conventional prediction-file leaderboard entry. One Writeup (up to 1,500 words) must include a cover, product screenshots, a YouTube walkthrough of no more than three minutes, a public end-to-end notebook attached under Project Files, and a live project link; public GitHub is required when code lives outside the notebook. The organizer's schedule, checked December 18, 2026, sets the entry deadline to February 21, 2027 and final materials deadline to February 28, 2027, both at 11:59 PM UTC. This folder and its review bundle are local preparation only; the public Notebook, project, repository, and walkthrough links must be added after those materials are published. See [DATA_PROVENANCE.md](DATA_PROVENANCE.md) for event details and the data-use boundary.
+
+## Funding flow and operating estimate
+
+At the current prototype stage, real funds raised through Sponsor a Stay are RM 0: pledges inside the demo are simulated. Visitors may independently open PetFinder.my's [Medical Fund](https://www.petfinder.my/medicalfund.htm) page, browse listed cases and donate to one, or contribute to the shared fund that is allocated to cases awaiting support. PetFinder.my handles those donations; they are not routed to the fictional or test profile in this app and are not counted as funds raised by Sponsor a Stay.
+
+Planning scenario for 1,000 monthly active users: assume one score per user, a small container costing RM 35/month, and RM 10/month for domain/basic monitoring. Estimated hosting and domain cost is RM 45/month, or RM 45 per 1,000 MAU. This is a budget assumption, not a provider quote; the actual host and cost must be confirmed before deployment. If a future, hypothetical 5% of those users each donated RM 20 through the Medical Fund, that would represent RM 1,000/month in donations handled by PetFinder.my before fees or allocation. It is not measured conversion, a commitment, a revenue forecast, or current project fundraising; any such gifts would not be counted by this app.
+
+## License
+
+The project code is MIT licensed; see [LICENSE](LICENSE). Project documentation is licensed CC BY 4.0; see [DOCUMENTATION-LICENSE.md](DOCUMENTATION-LICENSE.md). The model uses a separately licensed public dataset identified as CC0-1.0 in its Kaggle metadata. See DATA_PROVENANCE.md before redistributing data or artifacts.

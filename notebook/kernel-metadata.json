@@ -1,0 +1,17 @@
+{
+  "id": "almingzn/petfinder-ai-fur-good-sponsor-a-stay",
+  "title": "PetFinder AI Fur Good Sponsor a Stay",
+  "code_file": "petfinder_ai_fur_good.ipynb",
+  "language": "python",
+  "kernel_type": "notebook",
+  "is_private": false,
+  "enable_gpu": false,
+  "enable_tpu": false,
+  "enable_internet": false,
+  "dataset_sources": [
+    "datuman/petfinder-adoption-tabular-only-tables"
+  ],
+  "competition_sources": [],
+  "kernel_sources": [],
+  "model_sources": []
+}
