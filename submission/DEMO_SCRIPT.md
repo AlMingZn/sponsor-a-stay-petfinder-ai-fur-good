@@ -24,7 +24,7 @@ Target length: 2 minutes 25 seconds. Record in English for the international jud
 
 **Screen:** Public Kaggle Notebook: dataset input, grouped split, OOF metrics table, baseline comparison, model export, and sample prediction.
 
-**Narration:** “We trained on a separately disclosed public historical Malaysian dataset because the event does not provide labeled targets for this product. The validation holds out whole rescuers in three folds. OOF QWK is 0.339, macro F1 is 0.289, and ordinal MAE is 0.958, compared with a simple group-aware majority baseline. The longer-stay ranking AUC is 0.695. This is a modest review signal, not an individual prognosis. The last class is censored at 100 days.”
+**Narration:** “We trained on a separately disclosed public historical Malaysian dataset because the event does not provide labeled targets for this product. Nested validation holds out whole rescuers across three outer folds, and selects training length on separate inner groups. Out-of-fold QWK is 0.328, macro F1 is 0.277, and ordinal MAE is 0.962, compared with a group-aware majority baseline. The longer-stay ranking AUC is 0.690. This is a modest review signal, not an individual prognosis. The last class is censored at 100 days.”
 
 ## 1:55–2:15 — Trust and viability
 
