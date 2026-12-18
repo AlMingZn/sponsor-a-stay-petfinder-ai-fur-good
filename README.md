@@ -36,16 +36,15 @@ The notebook loads the same public source as an attached Kaggle Notebook input, 
 - Walkthrough plan: [submission/DEMO_SCRIPT.md](submission/DEMO_SCRIPT.md)
 - Data notes and provenance: [DATA_PROVENANCE.md](DATA_PROVENANCE.md)
 
-Review assets prepared locally (these files are not yet public):
+Additional assets in this public source repository:
 
 - [Write-up cover](submission/cover.png)
-- [Current local walkthrough preview](submission/local_review_preview.mp4) (watermarked; not for submission)
 - [Product landing screenshot](submission/sponsor_a_stay_landing.png)
 - [Scored product screenshot](submission/sponsor_a_stay_scored.png)
 
 The Notebook source now contains the corrected nested grouped validation. Its model-dependent cell outputs have been cleared and must be rerun before publication. The existing `sponsor_a_stay_demo.mp4` and `narration.wav` show the former Support Us path and must not be submitted. `local_review_preview.mp4` is an 86-second, watermarked local preview and is not the required public walkthrough. Record the final walkthrough from the public app and freshly executed Notebook before publication.
 
-The organizer describes this as a Kaggle Writeup submission, not a conventional prediction-file leaderboard entry. One Writeup (up to 1,500 words) must include a cover, product screenshots, a YouTube walkthrough of no more than three minutes, a public end-to-end notebook attached under Project Files, and a live project link; public GitHub is required when code lives outside the notebook. The organizer's schedule, checked December 18, 2026, sets the entry deadline to February 21, 2027 and final materials deadline to February 28, 2027, both at 11:59 PM UTC. This folder and its review bundle are local preparation only; the public Notebook, project, repository, and walkthrough links must be added after those materials are published. See [DATA_PROVENANCE.md](DATA_PROVENANCE.md) for event details and the data-use boundary.
+The organizer describes this as a Kaggle Writeup submission, not a conventional prediction-file leaderboard entry. One Writeup (up to 1,500 words) must include a cover, product screenshots, a YouTube walkthrough of no more than three minutes, a public end-to-end notebook attached under Project Files, and a live project link; public GitHub is required when code lives outside the notebook. The organizer's schedule, checked December 18, 2026, sets the entry deadline to February 21, 2027 and final materials deadline to February 28, 2027, both at 11:59 PM UTC. The source repository is public; add the Notebook, live project, and walkthrough links to the Kaggle Writeup after those materials are published. See [DATA_PROVENANCE.md](DATA_PROVENANCE.md) for event details and the data-use boundary.
 
 ## Funding flow and operating estimate
 
