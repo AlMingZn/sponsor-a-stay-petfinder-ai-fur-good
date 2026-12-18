@@ -224,7 +224,7 @@ class Handler(BaseHTTPRequestHandler):
                 model_ready = True
             except Exception:
                 pass
-            self._json(200, {'ok': True, 'model_ready': model_ready,
+            self._json(200 if model_ready else 503, {'ok': model_ready, 'model_ready': model_ready,
                              'mode': 'PetFinder.my Medical Fund link + sandbox pledge',
                              'simulated_total_myr': get_demo_total()})
             return
