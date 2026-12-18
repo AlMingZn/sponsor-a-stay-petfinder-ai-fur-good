@@ -18,7 +18,7 @@ Target length: 2 minutes 25 seconds. Record in English for the international jud
 
 **Screen:** Show a sandbox pledge, click Record demo pledge, and point out the simulated label. Then point to the PetFinder.my Medical Fund link without entering or implying payment.
 
-**Narration:** “This pledge is a local simulation; the prototype collects no payment details and has raised no real funds. On PetFinder.my's Medical Fund page, a visitor can browse listed cases and donate to a case, or contribute to a shared fund allocated to cases awaiting support. PetFinder.my handles those gifts. They aren't linked to this fictional profile or counted as funds raised by our prototype.”
+**Narration:** “This pledge is a local simulation; the prototype collects no payment details and has raised no real funds. On PetFinder.my's Medical Fund page, a visitor can browse listed cases and donate to a case, or contribute to a shared fund allocated to listed pets awaiting urgent funding. PetFinder.my handles those gifts. They aren't linked to this fictional profile or counted as funds raised by our prototype.”
 
 ## 1:12–1:55 — Model evidence
 
