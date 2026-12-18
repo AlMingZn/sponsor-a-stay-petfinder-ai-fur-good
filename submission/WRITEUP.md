@@ -29,6 +29,6 @@ At submission, actual funds collected through Sponsor a Stay are RM 0. Sandbox a
 - Public end-to-end notebook: [PUBLIC KAGGLE NOTEBOOK URL]
 - Live working project: [PUBLIC PROJECT URL]
 - Walkthrough video, under three minutes: [YOUTUBE VIDEO URL]
-- Source code, container build, and local run instructions: [PUBLIC REPOSITORY URL]
+- Source code, container build, and local run instructions: [GitHub repository](https://github.com/AlMingZn/sponsor-a-stay-petfinder-ai-fur-good)
 
 This entry uses external historical data for model development and does not access PetFinder.my's live listings or app. It is intentionally a responsible product prototype, not a claim of production-ready payment infrastructure or a promised competition result.
