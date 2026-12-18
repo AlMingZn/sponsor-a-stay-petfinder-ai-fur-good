@@ -30,7 +30,7 @@ Target length: 2 minutes 25 seconds. Record in English for the international jud
 
 **Screen:** Notebook limitations and the write-up cost section.
 
-**Narration:** “We do not query live PetFinder.my listings or services. Class scores cannot determine access to care. At 1,000 monthly active users, our planning scenario is RM 45 monthly for a small container, domain, and basic monitoring. This is an assumption to verify before launch. Any donations made on the Medical Fund page are handled by PetFinder.my; our prototype does not route or track them.”
+**Narration:** “We never query live PetFinder.my listings or services. Class scores cannot determine access to care. The judging preview uses a free Render service and a small local model with no separately billed inference API. Free hosting sleeps when idle and can reset simulated activity. An always-on 512-megabyte plan is listed at seven US dollars per month, or about seven dollars per thousand monthly users under our one-score-per-user assumption. Donations on the Medical Fund page go to PetFinder.my; we do not route or track them.”
 
 ## 2:15–2:25 — Close
 

@@ -28,4 +28,8 @@ The last authenticated Kaggle CLI listing, dated December 18, 2026, reported `us
 
 The Kaggle Notebook API rejected a publish attempt with HTTP 403, including a retry without a competition source. Its response gives a generic access/rules suggestion, so it does not establish which permission caused the rejection. No public Notebook or Writeup was created by that attempt.
 
+## Hosting estimate
+
+The included `render.yaml` targets Render's free web-service plan for the judging preview. Render's official documentation, checked December 18, 2026, says free web services spin down after 15 minutes idle, take about a minute to start on the next request, and have an ephemeral filesystem. Render lists its always-on 512 MB paid service at $7/month. This project's model runs inside the same service, so there is no separate inference API charge in this estimate. The $7 per 1,000 monthly users figure assumes one request per user and one service instance; it excludes any optional domain or monitoring. See [Render Free](https://render.com/docs/free) and [Render pricing](https://render.com/pricing).
+
 Sources: [PetFinder.my AI Fur Good event page](https://www.petfinder.my/AIFurGood), [PetFinder.my Medical Fund](https://www.petfinder.my/medicalfund.htm), [Kaggle event page](https://www.kaggle.com/competitions/petfinder-ai-fur-good), [legacy PetFinder Adoption Prediction competition](https://www.kaggle.com/competitions/petfinder-adoption-prediction), and the [external training dataset](https://www.kaggle.com/datasets/datuman/petfinder-adoption-tabular-only-tables).
