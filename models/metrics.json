@@ -1,8 +1,9 @@
 {
-  "dataset": "datuman/petfinder-adoption-tabular-only-tables (CC0-1.0 per Kaggle metadata)",
+  "dataset": "datuman/petfinder-adoption-tabular-only-tables (CC0-1.0)",
   "n_rows": 14993,
   "n_features": 19,
-  "validation": "3-fold StratifiedGroupKFold, RescuerID held out, seed=42",
+  "validation": "Nested 3-fold StratifiedGroupKFold; outer RescuerID groups held out, iterations selected on one inner group-stratified split per outer fold",
+  "iteration_selection": "Within each outer training partition, CatBoost early stopping uses the first split of a shuffled 5-fold StratifiedGroupKFold (seed=42+outer fold); the model is then refit on the full outer training partition before scoring",
   "target_counts": {
     "0": 410,
     "1": 3090,
@@ -10,43 +11,148 @@
     "3": 3259,
     "4": 4197
   },
-  "accuracy": 0.38971520042686586,
-  "macro_f1": 0.2893391622234985,
-  "quadratic_weighted_kappa": 0.33928901167299685,
-  "ordinal_mae": 0.9577802974721537,
-  "longer_stay_auc": 0.6946213326843652,
-  "longer_stay_average_precision": 0.6882556160764683,
-  "longer_stay_brier": 0.22108891606330872,
-  "longer_stay_prevalence": 0.4972987394117255,
-  "top_decile_longer_stay_rate": 0.8093333333333333,
-  "majority_baseline_accuracy": 0.2799306342960048,
-  "majority_baseline_macro_f1": 0.08748306409588327,
-  "majority_baseline_qwk": 0.0,
-  "majority_baseline_ordinal_mae": 1.483558994197292,
+  "accuracy": 0.3885813379577136,
+  "macro_f1": 0.27728036148515917,
+  "quadratic_weighted_kappa": 0.3279744822421894,
+  "ordinal_mae": 0.9615820716334289,
+  "majority_baseline": {
+    "accuracy": 0.2799306342960048,
+    "macro_f1": 0.08748306409588327,
+    "quadratic_weighted_kappa": 0.0,
+    "ordinal_mae": 1.483558994197292
+  },
+  "longer_stay_ranking": {
+    "positive_definition": "AdoptionSpeed >= 3: adopted in 31-90 days or not adopted after 100 days",
+    "prevalence": 0.4972987394117255,
+    "roc_auc": 0.6901502747390413,
+    "average_precision": 0.6823468396500926,
+    "brier_score": 0.22324281930923462,
+    "calibration_deciles": [
+      {
+        "n": 1500,
+        "mean_score": 0.2833416163921356,
+        "observed_rate": 0.2613333333333333
+      },
+      {
+        "n": 1499,
+        "mean_score": 0.3510890305042267,
+        "observed_rate": 0.31287525016677786
+      },
+      {
+        "n": 1499,
+        "mean_score": 0.39341285824775696,
+        "observed_rate": 0.35957304869913276
+      },
+      {
+        "n": 1499,
+        "mean_score": 0.4274499714374542,
+        "observed_rate": 0.39959973315543695
+      },
+      {
+        "n": 1500,
+        "mean_score": 0.4599761962890625,
+        "observed_rate": 0.45266666666666666
+      },
+      {
+        "n": 1499,
+        "mean_score": 0.49569422006607056,
+        "observed_rate": 0.5056704469646431
+      },
+      {
+        "n": 1499,
+        "mean_score": 0.5404859185218811,
+        "observed_rate": 0.5577051367578385
+      },
+      {
+        "n": 1499,
+        "mean_score": 0.5955290198326111,
+        "observed_rate": 0.6397598398932621
+      },
+      {
+        "n": 1499,
+        "mean_score": 0.6651782393455505,
+        "observed_rate": 0.685790527018012
+      },
+      {
+        "n": 1500,
+        "mean_score": 0.7677865624427795,
+        "observed_rate": 0.798
+      }
+    ],
+    "interpretation": "Historical ranking signal for human review; not an individual prognosis or donation prediction."
+  },
+  "inner_selected_iterations": [
+    424,
+    131,
+    107
+  ],
   "folds": [
     {
       "fold": 1,
-      "validation_rows": 4991,
-      "best_iteration": 534,
-      "qwk": 0.32993217233629435
+      "outer_validation_rows": 4991,
+      "inner_validation_rows": 1996,
+      "inner_selected_iterations": 424,
+      "outer_qwk": 0.32220417163288095
     },
     {
       "fold": 2,
-      "validation_rows": 5000,
-      "best_iteration": 322,
-      "qwk": 0.35654214247686433
+      "outer_validation_rows": 5000,
+      "inner_validation_rows": 1997,
+      "inner_selected_iterations": 131,
+      "outer_qwk": 0.3437905789932111
     },
     {
       "fold": 3,
-      "validation_rows": 5002,
-      "best_iteration": 619,
-      "qwk": 0.3320936389242827
+      "outer_validation_rows": 5002,
+      "inner_validation_rows": 1996,
+      "inner_selected_iterations": 107,
+      "outer_qwk": 0.3187476977363174
     }
   ],
-  "fold_best_iterations": [
-    534,
-    322,
-    619
-  ],
-  "interpretation_limit": "Historical Malaysian adoption speed is a review-prioritization proxy, not donation propensity or causal impact. Class 4 is right-censored at the observation horizon."
+  "classification_report": {
+    "0": {
+      "precision": 0.0,
+      "recall": 0.0,
+      "f1-score": 0.0,
+      "support": 410.0
+    },
+    "1": {
+      "precision": 0.34133790737564323,
+      "recall": 0.2576051779935275,
+      "f1-score": 0.2936185909258576,
+      "support": 3090.0
+    },
+    "2": {
+      "precision": 0.3297259556641648,
+      "recall": 0.46792172405251425,
+      "f1-score": 0.386852344869957,
+      "support": 4037.0
+    },
+    "3": {
+      "precision": 0.3776223776223776,
+      "recall": 0.09941699907947223,
+      "f1-score": 0.1573961622540685,
+      "support": 3259.0
+    },
+    "4": {
+      "precision": 0.4637800460981231,
+      "recall": 0.6711937097927091,
+      "f1-score": 0.5485347093759128,
+      "support": 4197.0
+    },
+    "accuracy": 0.3885813379577136,
+    "macro avg": {
+      "precision": 0.3024932573520618,
+      "recall": 0.2992275221836446,
+      "f1-score": 0.27728036148515917,
+      "support": 14993.0
+    },
+    "weighted avg": {
+      "precision": 0.37103941832536,
+      "recall": 0.3885813379577136,
+      "f1-score": 0.3524417148160896,
+      "support": 14993.0
+    }
+  },
+  "interpretation_limit": "Historical Malaysian adoption speed is an urgency proxy, not donation propensity or causal impact."
 }

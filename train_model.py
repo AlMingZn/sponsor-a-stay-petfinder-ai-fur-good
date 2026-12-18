@@ -75,25 +75,53 @@ def main() -> None:
     groups = raw["RescuerID"].astype(str).to_numpy()
     oof = np.zeros((len(raw), 5), dtype=np.float32)
     majority_oof = np.zeros(len(raw), dtype=np.int64)
-    best_iterations: list[int] = []
+    inner_selected_iterations: list[int] = []
+    fold_rows: list[dict[str, int | float]] = []
     splitter = StratifiedGroupKFold(n_splits=3, shuffle=True, random_state=42)
 
     for fold, (train_idx, valid_idx) in enumerate(splitter.split(X, y, groups), start=1):
-        majority_oof[valid_idx] = np.bincount(y[train_idx], minlength=5).argmax()
-        model = make_model()
-        model.fit(
-            X.iloc[train_idx], y[train_idx],
+        outer_train_x = X.iloc[train_idx]
+        outer_train_y = y[train_idx]
+        outer_train_groups = groups[train_idx]
+        inner_splitter = StratifiedGroupKFold(
+            n_splits=5, shuffle=True, random_state=42 + fold
+        )
+        inner_train_pos, inner_valid_pos = next(
+            inner_splitter.split(outer_train_x, outer_train_y, outer_train_groups)
+        )
+        inner_train_idx = train_idx[inner_train_pos]
+        inner_valid_idx = train_idx[inner_valid_pos]
+        assert set(groups[inner_train_idx]).isdisjoint(groups[inner_valid_idx])
+        assert set(groups[inner_train_idx]).isdisjoint(groups[valid_idx])
+        assert set(groups[inner_valid_idx]).isdisjoint(groups[valid_idx])
+
+        selection_model = make_model()
+        selection_model.fit(
+            X.iloc[inner_train_idx], y[inner_train_idx],
             cat_features=CATEGORICAL,
-            eval_set=(X.iloc[valid_idx], y[valid_idx]),
+            eval_set=(X.iloc[inner_valid_idx], y[inner_valid_idx]),
             early_stopping_rounds=120,
             verbose=False,
         )
+        best_index = selection_model.get_best_iteration()
+        selected_trees = (int(best_index + 1) if best_index is not None and best_index >= 0
+                          else int(selection_model.tree_count_))
+        inner_selected_iterations.append(selected_trees)
+
+        model = make_model(selected_trees)
+        model.fit(X.iloc[train_idx], y[train_idx], cat_features=CATEGORICAL, verbose=False)
         oof[valid_idx] = model.predict_proba(X.iloc[valid_idx])
-        best_index = model.get_best_iteration()
-        best_trees = int(best_index + 1) if best_index is not None and best_index >= 0 else int(model.tree_count_)
-        best_iterations.append(best_trees)
+        majority_oof[valid_idx] = np.bincount(y[train_idx], minlength=5).argmax()
         fold_pred = oof[valid_idx].argmax(axis=1)
-        print(f"fold={fold} n={len(valid_idx)} best_iter={best_iterations[-1]} qwk={cohen_kappa_score(y[valid_idx], fold_pred, weights='quadratic'):.4f}")
+        outer_qwk = cohen_kappa_score(y[valid_idx], fold_pred, weights='quadratic')
+        fold_rows.append({
+            "fold": fold,
+            "outer_validation_rows": int(len(valid_idx)),
+            "inner_validation_rows": int(len(inner_valid_idx)),
+            "inner_selected_iterations": selected_trees,
+            "outer_qwk": float(outer_qwk),
+        })
+        print(f"fold={fold} n={len(valid_idx)} inner_selected_iter={selected_trees} outer_qwk={outer_qwk:.4f}")
 
     pred = oof.argmax(axis=1)
     longer_stay_target = (y >= 3).astype(int)
@@ -110,7 +138,11 @@ def main() -> None:
         "dataset": "datuman/petfinder-adoption-tabular-only-tables (CC0-1.0)",
         "n_rows": int(len(raw)),
         "n_features": int(len(FEATURES)),
-        "validation": "3-fold StratifiedGroupKFold, RescuerID groups held out",
+        "validation": ("Nested 3-fold StratifiedGroupKFold; outer RescuerID groups held out, "
+                        "iterations selected on one inner group-stratified split per outer fold"),
+        "iteration_selection": ("Within each outer training partition, CatBoost early stopping uses the first "
+                                  "split of a shuffled 5-fold StratifiedGroupKFold (seed=42+outer fold); "
+                                  "the model is then refit on the full outer training partition before scoring"),
         "target_counts": {str(int(k)): int(v) for k, v in pd.Series(y).value_counts().sort_index().items()},
         "accuracy": float(accuracy_score(y, pred)),
         "macro_f1": float(f1_score(y, pred, average="macro")),
@@ -131,7 +163,8 @@ def main() -> None:
             "calibration_deciles": calibration,
             "interpretation": "Historical ranking signal for human review; not an individual prognosis or donation prediction.",
         },
-        "fold_best_iterations": best_iterations,
+        "inner_selected_iterations": inner_selected_iterations,
+        "folds": fold_rows,
         "classification_report": classification_report(y, pred, output_dict=True, zero_division=0),
         "interpretation_limit": "Historical Malaysian adoption speed is an urgency proxy, not donation propensity or causal impact.",
     }
@@ -139,12 +172,12 @@ def main() -> None:
     np.savez_compressed(OUT_DIR / "oof_predictions.npz", probabilities=oof, target=y)
     pd.DataFrame({"target": y, "prediction": pred, "longer_stay_score": longer_stay_score}).to_csv(OUT_DIR / "oof_predictions.csv", index=False)
 
-    final_iterations = max(300, int(np.median(best_iterations)))
+    final_iterations = max(1, int(np.median(inner_selected_iterations)))
     final_model = make_model(final_iterations)
     final_model.fit(X, y, cat_features=CATEGORICAL, verbose=False)
     final_model.save_model(str(OUT_DIR / "adoption_speed.cbm"))
     (OUT_DIR / "model_metadata.json").write_text(json.dumps({"features": FEATURES, "categorical": CATEGORICAL, "numeric": NUMERIC, "iterations": final_iterations}, indent=2), encoding="utf-8")
-    print(json.dumps({k: metrics[k] for k in ["accuracy", "macro_f1", "quadratic_weighted_kappa", "ordinal_mae", "fold_best_iterations"]}, indent=2))
+    print(json.dumps({k: metrics[k] for k in ["accuracy", "macro_f1", "quadratic_weighted_kappa", "ordinal_mae", "inner_selected_iterations"]}, indent=2))
     print(f"saved model and metrics in {OUT_DIR}")
 
 

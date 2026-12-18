@@ -20,7 +20,7 @@ The bytes match a pre-existing local copy stored under the legacy PetFinder Adop
 
 ## Validation data boundary
 
-All reported model metrics come from out-of-fold predictions on the external proxy's train.csv, split by RescuerID. The event test table was not part of validation. The project does not access live PetFinder.my listings or services. The app's optional donation link opens PetFinder.my's Medical Fund page, where a visitor can browse listed cases and donate to a case, or contribute to a shared fund allocated to cases awaiting support. The link does not pass profile/model data, and a donation is not linked to the fictional or test profile shown in this prototype.
+All reported model metrics come from nested grouped out-of-fold predictions on the external proxy's train.csv. Three outer StratifiedGroupKFold splits hold out RescuerID groups; CatBoost iteration counts are selected with early stopping on one group-disjoint inner split within each outer training partition. Each outer model is refit on its full outer training partition and scored on the untouched outer fold. The event test table was not part of model fitting, iteration selection, or validation. The project does not access live PetFinder.my listings or services. The app's optional donation link opens PetFinder.my's Medical Fund page, where a visitor can browse listed cases and donate to a case, or contribute to a shared fund allocated to cases awaiting support. The link does not pass profile/model data, and a donation is not linked to the fictional or test profile shown in this prototype.
 
 ## Event and account notes
 
